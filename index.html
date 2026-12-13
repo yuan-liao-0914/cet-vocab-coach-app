@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#173f36">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="CET词汇">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>CET 词汇教练</title>
+  <link rel="icon" href="static/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="static/icon-180.png">
+  <link rel="stylesheet" href="static/styles.css">
+</head>
+<body>
+  <div class="page-glow page-glow-one"></div>
+  <div class="page-glow page-glow-two"></div>
+
+  <header class="app-header">
+    <div class="header-inner">
+      <a class="brand" href="#" id="brandHome" aria-label="返回今日学习">
+        <span class="brand-mark">Aa</span>
+        <span class="brand-copy">
+          <strong>CET 词汇教练</strong>
+          <small>四六级 · 每日积累</small>
+        </span>
+      </a>
+
+      <nav class="mode-tabs" aria-label="主要功能">
+        <button class="mode-tab active" type="button" data-view="today">今日学习</button>
+        <button class="mode-tab" type="button" data-view="review">按日复习</button>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-button" type="button" id="searchToggle" aria-label="查词" title="查词">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg>
+        </button>
+        <button class="icon-button" type="button" id="settingsButton" aria-label="学习设置" title="学习设置">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-2.83 2.83-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 .6 1.7 1.7 0 0 0-.4 1.1V21h-4v-.09A1.7 1.7 0 0 0 8.6 19.4a1.7 1.7 0 0 0-1.88.34l-.06.06-2.83-2.83.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-.6-1A1.7 1.7 0 0 0 2.9 13.6H2.8v-4h.09A1.7 1.7 0 0 0 4.6 8.6a1.7 1.7 0 0 0-.34-1.88l-.06-.06 2.83-2.83.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-.6 1.7 1.7 0 0 0 .4-1.1V2.8h4v.09A1.7 1.7 0 0 0 15.4 4.6a1.7 1.7 0 0 0 1.88-.34l.06-.06 2.83 2.83-.06.06A1.7 1.7 0 0 0 19.4 9c.13.38.34.72.6 1 .3.28.68.43 1.1.4h.1v4h-.09A1.7 1.7 0 0 0 19.4 15Z"></path></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <aside class="search-panel" id="searchPanel" hidden>
+    <div class="search-box">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg>
+      <input id="searchInput" type="search" autocomplete="off" placeholder="输入英文或中文查词…" aria-label="查词">
+      <button class="plain-icon" id="closeSearch" type="button" aria-label="关闭查词">×</button>
+    </div>
+    <div class="search-results" id="searchResults">
+      <p class="search-hint">输入单词或中文释义，点击结果查看搭配和例句。</p>
+    </div>
+  </aside>
+
+  <main class="app-shell">
+    <section class="view" id="todayView">
+      <div class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="live-dot"></span><span id="todayLabel">正在加载日期</span></p>
+          <h1>今天，把单词<br><em>真正记住。</em></h1>
+          <p class="hero-description">英文、音标和中文同屏呈现。先理解，再朗读，最后用测试检验记忆。</p>
+        </div>
+        <div class="hero-stats" aria-label="学习统计">
+          <div class="stat-card stat-card-main">
+            <span>已学单词</span>
+            <strong id="statLearned">—</strong>
+            <small>累计不重复</small>
+          </div>
+          <div class="stat-card">
+            <span>学习天数</span>
+            <strong id="statDays">—</strong>
+            <small>每天一小步</small>
+          </div>
+          <div class="stat-card">
+            <span>复习正确率</span>
+            <strong id="statAccuracy">—</strong>
+            <small>测试累计</small>
+          </div>
+        </div>
+      </div>
+
+      <section class="plan-card" aria-labelledby="planTitle">
+        <div class="plan-heading">
+          <div>
+            <p class="section-kicker">TODAY'S PLAN</p>
+            <h2 id="planTitle">今日学习计划</h2>
+            <p class="plan-meta" id="planMeta">正在生成今天的学习内容…</p>
+          </div>
+          <div class="plan-heading-actions">
+            <button class="button button-quiet" id="openSettingsInline" type="button">调整计划</button>
+            <button class="button button-primary" id="completePlanButton" type="button">一键完成今日</button>
+          </div>
+        </div>
+        <div class="progress-row">
+          <div class="progress-track"><span id="todayProgressBar"></span></div>
+          <strong id="todayProgressText">0 / 0</strong>
+        </div>
+        <div class="completion-note" id="completionNote" hidden></div>
+        <div class="word-grid" id="todayWords" aria-live="polite">
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+        </div>
+      </section>
+    </section>
+
+    <section class="view" id="reviewView" hidden>
+      <div class="page-heading">
+        <div>
+          <p class="eyebrow">DAILY REVIEW</p>
+          <h1>按日期复习</h1>
+          <p>选一个学习日，先看当天词表，再闭卷测试英文对应的中文。</p>
+        </div>
+        <div class="review-summary-pill" id="reviewSummaryPill">还没有复习记录</div>
+      </div>
+      <div class="review-list" id="reviewList">
+        <div class="skeleton-row"></div>
+        <div class="skeleton-row"></div>
+      </div>
+    </section>
+
+    <section class="view" id="dayView" hidden>
+      <button class="back-button" type="button" data-go-review>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>
+        返回复习列表
+      </button>
+      <div class="day-hero">
+        <div>
+          <p class="eyebrow" id="dayWeekday">学习记录</p>
+          <h1 id="dayTitle">当天词表</h1>
+          <p id="daySubtitle"></p>
+        </div>
+        <button class="button button-primary button-large" id="startQuizButton" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
+          开始复习测试
+        </button>
+      </div>
+      <div class="day-stat-row" id="dayStats"></div>
+      <section class="plan-card compact-card">
+        <div class="plan-heading compact-heading">
+          <div>
+            <p class="section-kicker">WORD LIST</p>
+            <h2>当天单词</h2>
+          </div>
+          <p class="inline-hint">点击英文即可朗读</p>
+        </div>
+        <div class="day-word-list" id="dayWords"></div>
+      </section>
+    </section>
+
+    <section class="view" id="quizView" hidden>
+      <div class="quiz-topbar">
+        <button class="back-button" id="quizBackButton" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>
+          退出测试
+        </button>
+        <div class="quiz-progress-label" id="quizProgressLabel">第 1 / 20 题</div>
+      </div>
+      <div class="quiz-progress-track"><span id="quizProgressBar"></span></div>
+      <div id="quizContent" class="quiz-content"></div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <span>本地运行 · 数据保存在你的电脑上</span>
+    <span>词库来源：<a href="https://github.com/KyleBing/english-vocabulary" target="_blank" rel="noreferrer">KyleBing/english-vocabulary</a> · BSD-3-Clause</span>
+  </footer>
+
+  <div class="modal-backdrop" id="settingsModal" hidden>
+    <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <button class="modal-close" type="button" data-close-modal aria-label="关闭">×</button>
+      <p class="section-kicker">STUDY SETTINGS</p>
+      <h2 id="settingsTitle">安排你的学习计划</h2>
+      <p class="modal-description">保存后，如果今天还没有开始学习，今日计划会自动按新设置生成。</p>
+      <div class="setting-block">
+        <label class="setting-label">考试范围</label>
+        <div class="segmented" id="examLevelOptions">
+          <button type="button" data-level="cet4">四级</button>
+          <button type="button" data-level="cet6">六级</button>
+          <button type="button" data-level="all" class="active">四级 + 六级</button>
+        </div>
+      </div>
+      <div class="setting-block">
+        <label class="setting-label" for="dailyTargetInput">每天学习词数</label>
+        <div class="target-presets" id="targetPresets">
+          <button type="button" data-target="10">10</button>
+          <button type="button" data-target="20" class="active">20</button>
+          <button type="button" data-target="30">30</button>
+          <button type="button" data-target="50">50</button>
+        </div>
+        <div class="number-input-wrap">
+          <input id="dailyTargetInput" type="number" min="1" max="200" value="20" inputmode="numeric">
+          <span>词 / 天</span>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="button button-quiet" type="button" data-close-modal>取消</button>
+        <button class="button button-primary" type="button" id="saveSettingsButton">保存计划</button>
+      </div>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="expressionModal" hidden>
+    <section class="modal-card expression-card" role="dialog" aria-modal="true" aria-labelledby="expressionTitle">
+      <button class="modal-close" type="button" data-close-modal aria-label="关闭">×</button>
+      <div id="expressionContent"></div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <script src="static/local-api.js" defer></script>
+  <script src="static/app.js" defer></script>
+  <script src="static/pwa-boot.js" defer></script>
+</body>
+</html>
